@@ -1,0 +1,104 @@
+.login-page-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #f8fafc;
+  padding: 20px;
+}
+
+.login-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 440px;
+  padding: 40px 32px;
+}
+
+.login-logo-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.login-website-logo {
+  width: 160px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+.input-label {
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+
+.user-input {
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 14px;
+  color: #1e293b;
+  outline: none;
+}
+
+.user-input:focus {
+  border-color: #0284c7;
+}
+
+.checkbox-container {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24px;
+  cursor: pointer;
+}
+
+.checkbox-input {
+  margin-right: 8px;
+  cursor: pointer;
+}
+
+.checkbox-label {
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  color: #334155;
+  cursor: pointer;
+}
+
+.login-button {
+  background-color: #0284c7;
+  color: #ffffff;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.2s ease;
+}
+
+.login-button:hover {
+  background-color: #0369a1;
+}
+
+.error-message {
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  color: #ef4444;
+  margin-top: 10px;
+  margin-bottom: 0;
+}

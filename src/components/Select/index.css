@@ -1,0 +1,21 @@
+.select-container {
+  width: 100%;
+  max-width: 380px;
+}
+
+.single-select-dropdown {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 15px;
+  color: #1e293b;
+  background-color: #ffffff;
+  outline: none;
+  cursor: pointer;
+}
+
+.single-select-dropdown:focus {
+  border-color: #0284c7;
+}

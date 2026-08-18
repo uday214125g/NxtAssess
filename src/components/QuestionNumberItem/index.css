@@ -1,0 +1,29 @@
+.question-number-item {
+  list-style-type: none;
+}
+
+.question-number-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background-color: #f8fafc;
+  color: #334155;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.question-number-btn.answered-question {
+  background-color: #0284c7;
+  color: #ffffff;
+  border-color: #0284c7;
+}
+
+.question-number-btn.active-question {
+  border: 2px solid #ea580c;
+  font-weight: 700;
+}

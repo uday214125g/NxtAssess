@@ -1,0 +1,130 @@
+.assessment-container {
+  min-height: calc(100vh - 73px);
+  background-color: #f8fafc;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.loader-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+  width: 100%;
+}
+
+.loader {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #0284c7;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.failure-view-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  text-align: center;
+}
+
+.failure-image {
+  width: 280px;
+  margin-bottom: 24px;
+}
+
+.failure-heading {
+  font-family: 'Roboto', sans-serif;
+  font-size: 24px;
+  color: #1e293b;
+  margin-bottom: 12px;
+}
+
+.failure-description {
+  font-family: 'Roboto', sans-serif;
+  font-size: 15px;
+  color: #64748b;
+  margin-bottom: 24px;
+}
+
+.retry-btn {
+  background-color: #0284c7;
+  color: #ffffff;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 6px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.assessment-body {
+  display: flex;
+  max-width: 1200px;
+  width: 100%;
+  gap: 24px;
+}
+
+.question-content-section {
+  flex: 2;
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 520px;
+}
+
+.next-button-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.next-btn {
+  background-color: #0284c7;
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.next-btn:hover {
+  background-color: #0369a1;
+}
+
+.sidebar-section {
+  flex: 1;
+  max-width: 360px;
+}
+
+@media (max-width: 900px) {
+  .assessment-body {
+    flex-direction: column;
+  }
+  .sidebar-section {
+    max-width: 100%;
+    width: 100%;
+  }
+}
