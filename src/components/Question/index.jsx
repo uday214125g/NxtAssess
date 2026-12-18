@@ -1,67 +1,58 @@
-import React from 'react'
 import ButtonOptionItem from '../ButtonOptionItem'
 import ImageOptionItem from '../ImageOptionItem'
-import Select from '../Select'
+import SelectOption from '../Select'
 import './index.css'
 
-const Question = ({
-  questionDetails,
-  questionNumber,
-  selectedOptionId,
-  onSelectOption,
-}) => {
-  const {id, questionText, optionsType, options} = questionDetails
+const Question = ({questionDetails, selectedOptionId, onSelectOption, questionNumber}) => {
+  const {questionText, optionsType, options} = questionDetails
 
   const renderOptions = () => {
     switch (optionsType) {
-      case 'DEFAULT':
-        return (
-          <ul className="options-list-default">
-            {options.map(option => (
-              <ButtonOptionItem
-                key={option.id}
-                optionDetails={option}
-                isSelected={selectedOptionId === option.id}
-                onSelectOption={() => onSelectOption(id, option.id)}
-              />
-            ))}
-          </ul>
-        )
-
       case 'IMAGE':
         return (
-          <ul className="options-list-image">
+          <ul className="image-options-list">
             {options.map(option => (
               <ImageOptionItem
                 key={option.id}
                 optionDetails={option}
                 isSelected={selectedOptionId === option.id}
-                onSelectOption={() => onSelectOption(id, option.id)}
+                onSelectOption={onSelectOption}
               />
             ))}
           </ul>
         )
-
       case 'SINGLE_SELECT':
-      case 'SINGLE SELECT':
         return (
-          <Select
+          <SelectOption
             options={options}
-            selectedOptionId={selectedOptionId || (options[0] && options[0].id)}
-            onChangeOption={optionId => onSelectOption(id, optionId)}
+            selectedOptionId={selectedOptionId}
+            onSelectOption={onSelectOption}
           />
         )
-
+      case 'DEFAULT':
       default:
-        return null
+        return (
+          <ul className="default-options-list">
+            {options.map(option => (
+              <ButtonOptionItem
+                key={option.id}
+                optionDetails={option}
+                isSelected={selectedOptionId === option.id}
+                onSelectOption={onSelectOption}
+              />
+            ))}
+          </ul>
+        )
     }
   }
 
   return (
-    <div className="question-wrapper">
-      <p className="question-number-label">{questionText}</p>
-      <hr className="question-divider" />
-      <div className="options-container">{renderOptions()}</div>
+    <div className="question-item-card">
+      <h2 className="question-text">
+        {questionNumber}. {questionText}
+      </h2>
+      <hr className="divider" />
+      {renderOptions()}
     </div>
   )
 }

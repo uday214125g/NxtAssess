@@ -1,29 +1,25 @@
-.default-option-item {
-  list-style-type: none;
-  width: 100%;
+.option-li {
+  margin-bottom: 12px;
 }
 
 .default-option-btn {
   width: 100%;
   text-align: left;
-  padding: 14px 20px;
-  border-radius: 8px;
+  padding: 12px 16px;
+  background-color: #f1f5f9;
   border: 1px solid #cbd5e1;
-  background-color: #f8fafc;
+  border-radius: 8px;
   color: #334155;
-  font-family: 'Roboto', sans-serif;
   font-size: 15px;
   font-weight: 500;
-  cursor: pointer;
-  outline: none;
   transition: all 0.2s ease;
 }
 
 .default-option-btn:hover {
-  background-color: #f1f5f9;
+  background-color: #e2e8f0;
 }
 
-.default-option-btn.selected-default-option {
+.default-option-btn.selected-option {
   background-color: #0284c7;
   color: #ffffff;
   border-color: #0284c7;

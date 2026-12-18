@@ -1,93 +1,65 @@
-/*  Write CSS here */
 .home-container {
-  min-height: calc(100vh - 73px);
-  background-color: #f8fafc;
   display: flex;
   justify-content: center;
-  align-items: center;
-  padding: 32px 16px;
-}
-
-.instructions-card {
-  background-color: #ffffff;
-  border-radius: 12px;
-  padding: 40px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  max-width: 1000px;
   width: 100%;
-  gap: 40px;
+  min-height: calc(100svh - 73px);
+  padding: 56px 32px;
+  background-color: #f8fafc;
 }
 
-.instructions-content {
+.home-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1180px;
+  width: 100%;
+  gap: 64px;
+}
+
+.instructions-section {
   flex: 1;
 }
 
 .instructions-heading {
-  font-family: 'Roboto', sans-serif;
-  font-size: 26px;
-  font-weight: 700;
+  font-size: 28px;
   color: #1e293b;
-  margin-top: 0;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
 .instructions-list {
   padding-left: 20px;
-  margin-bottom: 32px;
-}
-
-.instruction-item {
-  font-family: 'Roboto', sans-serif;
-  font-size: 15px;
+  margin-bottom: 24px;
   color: #475569;
-  line-height: 2;
+  line-height: 1.8;
 }
 
-.bold-text {
-  font-weight: 600;
-  color: #334155;
-}
-
-.start-assessment-btn {
+.start-btn {
   background-color: #0284c7;
   color: #ffffff;
   border: none;
-  padding: 12px 24px;
   border-radius: 6px;
-  font-family: 'Roboto', sans-serif;
+  padding: 10px 24px;
   font-size: 15px;
   font-weight: 600;
-  cursor: pointer;
-  outline: none;
-  transition: background-color 0.2s ease;
 }
 
-.start-assessment-btn:hover {
-  background-color: #0369a1;
+.home-img {
+  width: min(520px, 46%);
+  height: auto;
+  flex-shrink: 0;
 }
 
-.assessment-image-container {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.assessment-image {
-  width: 100%;
-  max-width: 420px;
-}
-
-@media (max-width: 850px) {
-  .instructions-card {
-    flex-direction: column-reverse;
-    padding: 24px;
-    gap: 24px;
+@media (max-width: 900px) {
+  .home-container {
+    padding: 32px 20px;
   }
-  .assessment-image {
-    max-width: 280px;
+
+  .home-content {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .home-img {
+    width: min(520px, 100%);
   }
 }

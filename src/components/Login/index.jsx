@@ -1,112 +1,94 @@
-import React, {useState} from 'react'
-import {Navigate, useNavigate} from 'react-router-dom'
+import {useState} from 'react'
+import {Redirect} from 'react-router-dom'
 import Cookies from 'js-cookie'
 import './index.css'
 
-const WEBSITE_LOGO =
-  'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 50" width="220" height="50"><circle cx="28" cy="25" r="16" fill="%230284c7"/><path d="M22 25 L26 29 L35 20" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="52" y="32" font-family="sans-serif" font-size="22" font-weight="800" fill="%230284c7">NXT<tspan fill="%23334155" font-weight="600"> ASSESS</tspan></text></svg>'
-
-const Login = () => {
+const Login = props => {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
-  const [errorMsg, setErrorMsg] = useState('')
   const [showSubmitError, setShowSubmitError] = useState(false)
-
-  const navigate = useNavigate()
+  const [errorMsg, setErrorMsg] = useState('')
 
   const jwtToken = Cookies.get('jwt_token')
   if (jwtToken !== undefined) {
-    return <Navigate to="/" replace />
+    return <Redirect to="/" />
   }
 
   const onSubmitSuccess = token => {
+    const {history} = props
     Cookies.set('jwt_token', token, {expires: 30})
-    navigate('/', {replace: true})
+    history.replace('/')
   }
 
-  const onSubmitFailure = message => {
+  const onSubmitFailure = msg => {
     setShowSubmitError(true)
-    setErrorMsg(message)
+    setErrorMsg(msg)
   }
 
-  const onSubmitForm = async event => {
+  const submitForm = async event => {
     event.preventDefault()
     const userDetails = {username, password}
-    const url = 'https://apis.ccbp.in/login'
-    const options = {
+    const response = await fetch('https://apis.ccbp.in/login', {
       method: 'POST',
       body: JSON.stringify(userDetails),
-    }
-
-    try {
-      const response = await fetch(url, options)
-      const data = await response.json()
-      if (response.ok === true) {
-        onSubmitSuccess(data.jwt_token)
-      } else {
-        onSubmitFailure(data.error_msg || data.error_message)
-      }
-    } catch (error) {
-      onSubmitFailure('Something went wrong. Please try again.')
+    })
+    const data = await response.json()
+    if (response.ok === true) {
+      onSubmitSuccess(data.jwt_token)
+    } else {
+      onSubmitFailure(data.error_msg)
     }
   }
 
   return (
-    <div className="login-page-container">
-      <div className="login-card">
-        <div className="login-logo-container">
-          <img
-            src={WEBSITE_LOGO}
-            alt="login website logo"
-            className="login-website-logo"
+    <div className="login-container">
+      <form className="form-card" onSubmit={submitForm}>
+        <img
+          src="/nxt-assess-logo.svg"
+          alt="login website logo"
+          className="login-website-logo"
+        />
+        <div className="input-container">
+          <label className="input-label" htmlFor="username">
+            USERNAME
+          </label>
+          <input
+            type="text"
+            id="username"
+            className="input-field"
+            value={username}
+            onChange={e => setUsername(e.target.value)}
+            placeholder="Username"
           />
         </div>
-        <form className="login-form" onSubmit={onSubmitForm}>
-          <div className="input-group">
-            <label className="input-label" htmlFor="username">
-              USERNAME
-            </label>
-            <input
-              type="text"
-              id="username"
-              className="user-input"
-              value={username}
-              placeholder="Username"
-              onChange={e => setUsername(e.target.value)}
-            />
-          </div>
-          <div className="input-group">
-            <label className="input-label" htmlFor="password">
-              PASSWORD
-            </label>
-            <input
-              type={showPassword ? 'text' : 'password'}
-              id="password"
-              className="user-input"
-              value={password}
-              placeholder="Password"
-              onChange={e => setPassword(e.target.value)}
-            />
-          </div>
-          <div className="checkbox-container">
-            <input
-              type="checkbox"
-              id="showPassword"
-              className="checkbox-input"
-              checked={showPassword}
-              onChange={e => setShowPassword(e.target.checked)}
-            />
-            <label className="checkbox-label" htmlFor="showPassword">
-              Show Password
-            </label>
-          </div>
-          <button type="submit" className="login-button">
-            Login
-          </button>
-          {showSubmitError && <p className="error-message">{errorMsg}</p>}
-        </form>
-      </div>
+        <div className="input-container">
+          <label className="input-label" htmlFor="password">
+            PASSWORD
+          </label>
+          <input
+            type={showPassword ? 'text' : 'password'}
+            id="password"
+            className="input-field"
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+            placeholder="Password"
+          />
+        </div>
+        <div className="checkbox-container">
+          <input
+            type="checkbox"
+            id="showPassword"
+            checked={showPassword}
+            onChange={e => setShowPassword(e.target.checked)}
+          />
+          <label htmlFor="showPassword">Show Password</label>
+        </div>
+        <button type="submit" className="login-button">
+          Login
+        </button>
+        {showSubmitError && <p className="error-message">*{errorMsg}</p>}
+      </form>
     </div>
   )
 }

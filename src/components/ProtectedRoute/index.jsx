@@ -1,13 +1,12 @@
-import React from 'react'
-import {Navigate, Outlet} from 'react-router-dom'
+import {Route, Redirect} from 'react-router-dom'
 import Cookies from 'js-cookie'
 
-const ProtectedRoute = () => {
-  const jwtToken = Cookies.get('jwt_token')
-  if (jwtToken === undefined) {
-    return <Navigate to="/login" replace />
+const ProtectedRoute = props => {
+  const token = Cookies.get('jwt_token')
+  if (token === undefined) {
+    return <Redirect to="/login" />
   }
-  return <Outlet />
+  return <Route {...props} />
 }
 
 export default ProtectedRoute

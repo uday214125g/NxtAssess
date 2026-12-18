@@ -3,27 +3,23 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
-  background-color: #ffffff;
+  min-height: 80vh;
   text-align: center;
   padding: 20px;
 }
 
 .not-found-image {
-  width: 320px;
-  margin-bottom: 24px;
+  width: 300px;
+  margin-bottom: 20px;
 }
 
 .not-found-heading {
-  font-family: 'Roboto', sans-serif;
   font-size: 26px;
   color: #1e293b;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .not-found-description {
-  font-family: 'Roboto', sans-serif;
-  font-size: 15px;
   color: #64748b;
-  margin: 0;
+  font-size: 15px;
 }

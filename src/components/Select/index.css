@@ -1,21 +1,15 @@
 .select-container {
-  width: 100%;
-  max-width: 380px;
+  margin: 20px 0;
 }
 
-.single-select-dropdown {
+.custom-select {
   width: 100%;
-  padding: 12px 16px;
+  max-width: 320px;
+  padding: 10px 14px;
   border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font-family: 'Roboto', sans-serif;
+  border-radius: 6px;
   font-size: 15px;
-  color: #1e293b;
+  color: #334155;
   background-color: #ffffff;
   outline: none;
-  cursor: pointer;
-}
-
-.single-select-dropdown:focus {
-  border-color: #0284c7;
 }

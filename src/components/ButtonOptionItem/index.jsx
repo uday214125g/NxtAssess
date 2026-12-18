@@ -1,18 +1,13 @@
-import React from 'react'
 import './index.css'
 
 const ButtonOptionItem = ({optionDetails, isSelected, onSelectOption}) => {
-  const {text} = optionDetails
-  const optionBtnClassName = isSelected
-    ? 'default-option-btn selected-default-option'
-    : 'default-option-btn'
-
+  const {id, text} = optionDetails
   return (
-    <li className="default-option-item">
+    <li className="option-li">
       <button
         type="button"
-        className={optionBtnClassName}
-        onClick={onSelectOption}
+        className={`default-option-btn ${isSelected ? 'selected-option' : ''}`}
+        onClick={() => onSelectOption(id)}
       >
         {text}
       </button>

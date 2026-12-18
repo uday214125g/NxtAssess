@@ -1,15 +1,14 @@
-import React from 'react'
 import './index.css'
 
 const ImageOptionItem = ({optionDetails, isSelected, onSelectOption}) => {
-  const {text, imageUrl} = optionDetails
-  const cardClassName = isSelected
-    ? 'image-option-card selected-image-option'
-    : 'image-option-card'
-
+  const {id, text, imageUrl} = optionDetails
   return (
-    <li className="image-option-item">
-      <button type="button" className={cardClassName} onClick={onSelectOption}>
+    <li className="image-option-li">
+      <button
+        type="button"
+        className={`image-btn ${isSelected ? 'selected-image' : ''}`}
+        onClick={() => onSelectOption(id)}
+      >
         <img src={imageUrl} alt={text} className="option-image" />
       </button>
     </li>

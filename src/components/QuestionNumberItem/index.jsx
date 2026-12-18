@@ -1,26 +1,16 @@
-import React from 'react'
 import './index.css'
 
-const QuestionNumberItem = ({
-  questionNumber,
-  isActive,
-  isAnswered,
-  onClickQuestion,
-}) => {
-  let buttonClassName = 'question-number-btn'
+const QuestionNumberItem = ({questionNumber, isActive, isAnswered, onClick}) => {
+  let statusClass = 'unanswered-num'
   if (isActive) {
-    buttonClassName += ' active-question'
+    statusClass = 'active-num'
   } else if (isAnswered) {
-    buttonClassName += ' answered-question'
+    statusClass = 'answered-num'
   }
 
   return (
-    <li className="question-number-item">
-      <button
-        type="button"
-        className={buttonClassName}
-        onClick={onClickQuestion}
-      >
+    <li>
+      <button type="button" className={`palette-btn ${statusClass}`} onClick={onClick}>
         {questionNumber}
       </button>
     </li>

@@ -1,90 +1,62 @@
-import React, {createContext, useState, useCallback} from 'react'
+import React, {createContext, useState} from 'react'
 
-const EvaluationContext = createContext({
-  questionsList: [],
-  setQuestionsList: () => {},
-  userAnswers: {},
-  setUserAnswers: () => {},
-  onSelectOption: () => {},
-  score: 0,
-  timeTaken: '00:00:00',
-  isTimeUp: false,
-  onSubmitAssessment: () => {},
-  onReattempt: () => {},
-})
+export const EvaluationContext = createContext()
 
-export const EvaluationProvider = ({children}) => {
+export const EvaluationContextProvider = ({children}) => {
   const [questionsList, setQuestionsList] = useState([])
-  const [userAnswers, setUserAnswers] = useState({})
+  const [selectedAnswers, setSelectedAnswers] = useState({})
+  const [timeTaken, setTimeTaken] = useState(0)
   const [score, setScore] = useState(0)
-  const [timeTaken, setTimeTaken] = useState('00:00:00')
   const [isTimeUp, setIsTimeUp] = useState(false)
 
-  const onSelectOption = useCallback((questionId, optionId) => {
-    setUserAnswers(prev => ({
+  const updateAnswer = (questionId, optionId) => {
+    setSelectedAnswers(prev => ({
       ...prev,
       [questionId]: optionId,
     }))
-  }, [])
+  }
 
-  const calculateScore = useCallback(
-    (answers, currentQuestions = questionsList) => {
-      let calculatedScore = 0
-      currentQuestions.forEach(question => {
-        const selectedOptionId = answers[question.id]
-        if (selectedOptionId) {
-          const selectedOption = question.options?.find(
-            opt => opt.id === selectedOptionId,
-          )
-          if (selectedOption) {
-            const isCorrect =
-              selectedOption.isCorrect === 'TRUE' ||
-              selectedOption.isCorrect === true ||
-              selectedOption.isCorrect === 'true' ||
-              selectedOption.is_correct === 'TRUE' ||
-              selectedOption.is_correct === true ||
-              selectedOption.is_correct === 'true'
-            if (isCorrect) {
-              calculatedScore += 1
-            }
-          }
-        }
-      })
-      return calculatedScore
-    },
-    [questionsList],
-  )
-
-  const onSubmitAssessment = useCallback(
-    (formattedTime, timeUp = false, answersToScore = userAnswers) => {
-      const finalScore = calculateScore(answersToScore, questionsList)
-      setScore(finalScore)
-      setTimeTaken(formattedTime)
-      setIsTimeUp(timeUp)
-    },
-    [calculateScore, questionsList, userAnswers],
-  )
-
-  const onReattempt = useCallback(() => {
-    setUserAnswers({})
+  const resetAssessment = () => {
+    setSelectedAnswers({})
+    setTimeTaken(0)
     setScore(0)
-    setTimeTaken('00:00:00')
     setIsTimeUp(false)
-  }, [])
+  }
+
+  const calculateScore = () => {
+    let currentScore = 0
+    questionsList.forEach(question => {
+      const selectedOptionId = selectedAnswers[question.id]
+      const correctOption = question.options.find(
+        opt =>
+          opt.is_correct === 'true' ||
+          opt.isCorrect === true ||
+          opt.is_correct === true,
+      )
+      if (correctOption && correctOption.id === selectedOptionId) {
+        currentScore += 1
+      }
+    })
+    setScore(currentScore)
+    return currentScore
+  }
 
   return (
     <EvaluationContext.Provider
       value={{
         questionsList,
         setQuestionsList,
-        userAnswers,
-        setUserAnswers,
-        onSelectOption,
-        score,
+        selectedAnswers,
+        setSelectedAnswers,
+        updateAnswer,
         timeTaken,
+        setTimeTaken,
+        score,
+        setScore,
+        calculateScore,
+        resetAssessment,
         isTimeUp,
-        onSubmitAssessment,
-        onReattempt,
+        setIsTimeUp,
       }}
     >
       {children}

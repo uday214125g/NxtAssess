@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="64" viewBox="0 0 260 64" role="img" aria-labelledby="title">
+  <title id="title">NXT Assess</title>
+  <rect width="64" height="64" rx="14" fill="#2563eb"/>
+  <path d="M18 44V20h7l14 15V20h7v24h-7L25 29v15h-7Z" fill="#fff"/>
+  <text x="78" y="42" fill="#1e293b" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700">NXT Assess</text>
+</svg>

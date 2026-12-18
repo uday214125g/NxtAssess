@@ -1,70 +1,41 @@
-import React, {Component} from 'react'
-import {flushSync} from 'react-dom'
+import {useState, useEffect, useRef} from 'react'
 import './index.css'
 
-const TOTAL_SECONDS = 600
+const TOTAL_TIME = 600 // 10 minutes in seconds
 
-class Timer extends Component {
-  state = {
-    time: TOTAL_SECONDS,
-  }
+const Timer = ({onTimeEnd}) => {
+  const [timeRemaining, setTimeRemaining] = useState(TOTAL_TIME)
+  const timerId = useRef(null)
 
-  componentDidMount() {
-    this.timerId = setInterval(this.tick, 1000)
-  }
-
-  componentWillUnmount() {
-    clearInterval(this.timerId)
-  }
-
-  tick = () => {
-    const {onTimeUp, onTick} = this.props
-    try {
-      flushSync(() => {
-        this.setState(prevState => {
-          if (prevState.time <= 1) {
-            clearInterval(this.timerId)
-            return {time: 0}
-          }
-          return {time: prevState.time - 1}
-        })
-      })
-    } catch (e) {
-      this.setState(prevState => {
-        if (prevState.time <= 1) {
-          clearInterval(this.timerId)
-          return {time: 0}
+  useEffect(() => {
+    timerId.current = setInterval(() => {
+      setTimeRemaining(prev => {
+        if (prev <= 1) {
+          clearInterval(timerId.current)
+          onTimeEnd(TOTAL_TIME)
+          return 0
         }
-        return {time: prevState.time - 1}
+        return prev - 1
       })
-    }
+    }, 1000)
 
-    const {time} = this.state
-    if (onTick) {
-      onTick(time)
-    }
-    if (time === 0 && onTimeUp) {
-      onTimeUp()
-    }
+    return () => clearInterval(timerId.current)
+  }, [onTimeEnd])
+
+  const formatTime = seconds => {
+    const minutes = Math.floor(seconds / 60)
+    const secs = seconds % 60
+    const formattedMinutes = minutes < 10 ? `0${minutes}` : minutes
+    const formattedSeconds = secs < 10 ? `0${secs}` : secs
+    return `00:${formattedMinutes}:${formattedSeconds}`
   }
 
-  render() {
-    const {time} = this.state
-    const hrs = Math.floor(time / 3600)
-    const mins = Math.floor((time % 3600) / 60)
-    const secs = time % 60
-
-    const formattedTime = `${hrs.toString().padStart(2, '0')}:${mins
-      .toString()
-      .padStart(2, '0')}:${secs.toString().padStart(2, '0')}`
-
-    return (
-      <div className="timer-container">
-        <p className="timer-label">Time Left</p>
-        <p className="timer-display">{formattedTime}</p>
-      </div>
-    )
-  }
+  return (
+    <div className="timer-container">
+      <p className="timer-label">Time Left</p>
+      <p className="timer-value">{formatTime(timeRemaining)}</p>
+    </div>
+  )
 }
 
 export default Timer
